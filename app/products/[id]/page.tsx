@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
-// Pre-build one static page per product at build time.
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
@@ -15,7 +14,6 @@ export default async function ProductPage({
   const { id } = await params;
   const product = getProduct(id);
 
-  // If the id in the URL does not match a product, show the 404 page.
   if (!product) {
     notFound();
   }
