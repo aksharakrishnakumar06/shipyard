@@ -1,50 +1,53 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getProduct, products } from "../../data/products";
+import dynamic from "next/dynamic";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getProduct } from "../../data/products";
 
-// Pre-build one static page per product at build time.
-export function generateStaticParams() {
-  return products.map((product) => ({ id: product.id }));
-}
+const Reviews = dynamic(() => import("./Reviews"), {
+  loading: () => <p>Loading reviews…</p>,
+});
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+type PageProps = {
+  params: Promise<{ id: string }> | { id: string };
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const product = getProduct(id);
 
-  // If the id in the URL does not match a product, show the 404 page.
   if (!product) {
-    notFound();
+    return {
+      title: "Product not found | ShipYard",
+      description: "The requested product could not be found in ShipYard.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
+}
+
+export default async function ProductDetailPage({ params }: PageProps) {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return <p>Product not found.</p>;
   }
 
   return (
-    <main className="container">
-      <Link href="/" className="back-link">
-        ← Back to catalog
-      </Link>
-
-      <article className="detail">
-        <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji">{product.emoji}</span>
-        </div>
-        <div className="detail-body">
-          <span className="card-category">{product.category}</span>
-          <h1 className="detail-name">{product.name}</h1>
-          <p className="detail-tagline">{product.tagline}</p>
-          <span className="detail-price">${product.price}</span>
-          <p className="detail-desc">{product.description}</p>
-
-          <h2 className="detail-specs-title">Specs</h2>
-          <ul className="detail-specs">
-            {product.specs.map((spec) => (
-              <li key={spec}>{spec}</li>
-            ))}
-          </ul>
-        </div>
-      </article>
+    <main>
+      <Image
+        src={product.image}
+        alt={product.name}
+        width={460}
+        height={345}
+      />
+      <h1>{product.name}</h1>
+      <p>{product.tagline}</p>
+      <p>${product.price}</p>
+      <Reviews productId={product.id} />
     </main>
   );
 }

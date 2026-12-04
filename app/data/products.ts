@@ -3,11 +3,8 @@ export interface Product {
   name: string;
   tagline: string;
   price: number;
-  category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
-  emoji: string;
-  accent: string;
-  description: string;
-  specs: string[];
+  category: string;
+  image: string;
 }
 
 export const products: Product[] = [
@@ -17,11 +14,7 @@ export const products: Product[] = [
     tagline: "Everyday running sneakers built for long miles.",
     price: 129,
     category: "Sneakers",
-    emoji: "👟",
-    accent: "#6c8cff",
-    description:
-      "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
-    specs: ["Knit upper", "Foam midsole", "320g per shoe", "Unisex sizing"],
+    image: "/products/wave-runner.jpg",
   },
   {
     id: "trail-blazer",
@@ -29,11 +22,7 @@ export const products: Product[] = [
     tagline: "Grippy off-road shoes for rough terrain.",
     price: 149,
     category: "Sneakers",
-    emoji: "🥾",
-    accent: "#38a169",
-    description:
-      "Rugged trail shoes with deep lugs, reinforced toe cap, and water-resistant panels.",
-    specs: ["5mm outsole lugs", "Reinforced toe", "Rock plate", "Water-resistant"],
+    image: "/products/trail-blazer.jpg",
   },
   {
     id: "pulse-buds",
@@ -41,11 +30,7 @@ export const products: Product[] = [
     tagline: "Wireless earbuds with deep, clean bass.",
     price: 89,
     category: "Audio",
-    emoji: "🎧",
-    accent: "#a06cff",
-    description:
-      "Compact earbuds with active noise cancellation and an eight-hour battery.",
-    specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
+    image: "/products/pulse-buds.jpg",
   },
   {
     id: "echo-speaker",
@@ -53,11 +38,7 @@ export const products: Product[] = [
     tagline: "A pocket speaker that fills a room.",
     price: 59,
     category: "Audio",
-    emoji: "🔊",
-    accent: "#dd6b20",
-    description:
-      "Portable wireless speaker delivering clear 360-degree sound and a rugged strap.",
-    specs: ["360° sound", "12h playtime", "Bluetooth 5.3", "IP67 dust/waterproof"],
+    image: "/products/echo-speaker.jpg",
   },
   {
     id: "time-keeper",
@@ -65,11 +46,7 @@ export const products: Product[] = [
     tagline: "A smartwatch that tracks everything.",
     price: 199,
     category: "Wearables",
-    emoji: "⌚",
-    accent: "#3182ce",
-    description:
-      "GPS-enabled smartwatch with heart-rate monitoring, workout modes, and bright OLED display.",
-    specs: ["Built-in GPS", "7-day battery", "OLED display", "5ATM water rating"],
+    image: "/products/time-keeper.jpg",
   },
   {
     id: "focus-band",
@@ -77,11 +54,7 @@ export const products: Product[] = [
     tagline: "A minimalist fitness tracker.",
     price: 69,
     category: "Wearables",
-    emoji: "📿",
-    accent: "#d53f8c",
-    description:
-      "Featherweight wrist band for sleep tracking, step counts, and gentle vibration alarms.",
-    specs: ["18g lightweight", "10-day battery", "Sleep insights", "Swappable bands"],
+    image: "/products/focus-band.jpg",
   },
   {
     id: "power-brick",
@@ -89,11 +62,7 @@ export const products: Product[] = [
     tagline: "A fast charger for every device.",
     price: 49,
     category: "Gadgets",
-    emoji: "🔋",
-    accent: "#319795",
-    description:
-      "Compact GaN wall charger with dual USB-C ports and foldable prongs for travel.",
-    specs: ["65W USB-C PD", "GaN compact build", "Foldable prongs", "Multi-device safe"],
+    image: "/products/power-brick.jpg",
   },
   {
     id: "clip-cam",
@@ -101,14 +70,10 @@ export const products: Product[] = [
     tagline: "A tiny action camera for any adventure.",
     price: 119,
     category: "Gadgets",
-    emoji: "📷",
-    accent: "#e53e3e",
-    description:
-      "Clip-on 4K action camera with magnetic mount and stabilization for hands-free capture.",
-    specs: ["4K video", "Magnetic clip", "Electronic stabilization", "USB-C fast transfer"],
+    image: "/products/clip-cam.jpg",
   },
 ];
 
 export function getProduct(id: string): Product | undefined {
-  return products.find((p) => p.id === id);
+  return products.find((item) => item.id === id);
 }
